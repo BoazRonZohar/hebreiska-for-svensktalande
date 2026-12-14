@@ -1,0 +1,244 @@
+// Hebreiska för svensktalande – interactive pages (pilot, 13.12.2026).
+// No server and no accounts: progress is kept in localStorage, on this device only.
+// Exercise types (each is an .ex with a data-id; it gets a star when solved):
+//   .find  – tap every target letter in a row of letters (.frow data-target, data-letters)
+//   .pick  – read a word, choose its picture (.pq data-ok, data-opts)
+//   .match – tap a word, then its picture (.mw / .mp with the same data-k)
+//   .type  – write with the on-screen Hebrew keyboard (.ti data-ans, compared without nikud)
+//   .syl   – read syllables, tap to check (.sy data-tr)
+//   .trace – write with the finger on a canvas over a grey letter; "klar" gives the star
+// The first item of every exercise is a solved example (class demo), as in the printed book.
+(function () {
+  'use strict';
+  const CH = document.body.dataset.ch;
+  const key = k => `heb:${CH}:${k}`;
+  const get = (k, d) => { try { const v = localStorage.getItem(key(k)); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
+  const put = (k, v) => { try { localStorage.setItem(key(k), JSON.stringify(v)); } catch (e) { /* private mode */ } };
+  const plain = s => s.replace(/[֑-ׇ]/g, '').replace(/\s+/g, ' ').trim();
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // ---------- sound: a recording (data-audio) if there is one, otherwise the device's Hebrew voice ----------
+  let voice = null;
+  function pickVoice() {
+    voice = speechSynthesis.getVoices().find(v => /^(he|iw)\b/i.test(v.lang)) || null;
+    document.body.classList.toggle('notts', !voice && needsVoice);
+  }
+  const needsVoice = $$('[data-say]:not([data-audio])').length > 0; // every button has a recording -> no voice needed
+  if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+  else document.body.classList.toggle('notts', needsVoice);
+  function say(el) {
+    if (el.dataset.audio) { new Audio('audio/' + el.dataset.audio).play(); return; }
+    if (!voice) return;
+    const u = new SpeechSynthesisUtterance(el.dataset.say || el.textContent);
+    u.voice = voice; u.lang = voice.lang; u.rate = 0.75;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }
+  $$('[data-say],[data-audio]').forEach(el => el.addEventListener('click', () => {
+    say(el); el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+  }));
+
+  // ---------- stars ----------
+  const done = new Set(get('done', []));
+  function stars() {
+    const all = $$('.ex[data-id]');
+    const n = all.filter(e => done.has(e.dataset.id)).length;
+    const s = document.getElementById('stars');
+    if (s) s.innerHTML = `⭐ ${n} / ${all.length}`;
+    if (n === all.length && all.length) document.body.classList.add('alldone');
+  }
+  function solved(ex) {
+    if (!done.has(ex.dataset.id)) { done.add(ex.dataset.id); put('done', [...done]); ex.classList.add('justdone'); }
+    ex.classList.add('done'); stars();
+  }
+  function wrong(b) { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); }
+  const demoTag = () => '<span class="ex1">דֻּגְמָה</span>';
+
+  // ---------- find the letter ----------
+  $$('.ex.find').forEach(ex => {
+    const st = get('f:' + ex.dataset.id, {});
+    const rows = $$('.frow', ex);
+    const check = () => {
+      if (rows.every(r => $$('.fb', r).every(b => b.dataset.t !== '1' || b.classList.contains('ok')))) solved(ex);
+    };
+    rows.forEach((row, r) => {
+      const t = row.dataset.target, box = row.querySelector('.fl');
+      const got = new Set(st[r] || []);
+      const first = row.dataset.letters.split(' ').indexOf(t);
+      row.dataset.letters.split(' ').forEach((ch, i) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'fb'; b.textContent = ch; b.dataset.t = ch === t ? '1' : '0';
+        if (r === 0 && i === first) { b.classList.add('demo'); got.add(i); }
+        if (got.has(i)) b.classList.add('ok');
+        b.addEventListener('click', () => {
+          if (ch !== t) return wrong(b);
+          b.classList.add('ok'); got.add(i); st[r] = [...got]; put('f:' + ex.dataset.id, st); check();
+        });
+        box.appendChild(b);
+      });
+    });
+    check();
+  });
+
+  // ---------- read and choose the picture ----------
+  $$('.ex.pick').forEach(ex => {
+    const st = new Set(get('p:' + ex.dataset.id, []));
+    const qs = $$('.pq', ex);
+    const check = () => { if (qs.every((q, i) => i === 0 || st.has(i))) solved(ex); };
+    qs.forEach((q, i) => {
+      const box = document.createElement('div'); box.className = 'popts';
+      q.dataset.opts.split(' ').forEach(o => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'po emo'; b.textContent = o;
+        if ((i === 0 || st.has(i)) && o === q.dataset.ok) b.classList.add('ok');
+        b.addEventListener('click', () => {
+          if (i === 0) return;
+          if (o !== q.dataset.ok) return wrong(b);
+          b.classList.add('ok'); st.add(i); put('p:' + ex.dataset.id, [...st]); check();
+        });
+        box.appendChild(b);
+      });
+      if (i === 0) { q.classList.add('demo'); q.insertAdjacentHTML('afterbegin', demoTag()); }
+      q.appendChild(box);
+    });
+    check();
+  });
+
+  // ---------- match word and picture ----------
+  $$('.ex.match').forEach(ex => {
+    const st = new Set(get('m:' + ex.dataset.id, []));
+    const words = $$('.mw', ex), pics = $$('.mp', ex);
+    const first = words[0].dataset.k;
+    st.add(first);
+    let sel = null;
+    const paint = () => {
+      words.concat(pics).forEach(e => e.classList.toggle('ok', st.has(e.dataset.k)));
+      words[0].classList.add('demo');
+      pics.find(p => p.dataset.k === first).classList.add('demo');
+      if (words.every(w => st.has(w.dataset.k))) solved(ex);
+    };
+    words.forEach(w => w.addEventListener('click', () => {
+      if (st.has(w.dataset.k)) return;
+      words.forEach(x => x.classList.remove('sel')); w.classList.add('sel'); sel = w;
+    }));
+    pics.forEach(p => p.addEventListener('click', () => {
+      if (!sel || st.has(p.dataset.k)) return;
+      if (p.dataset.k !== sel.dataset.k) return wrong(p);
+      st.add(p.dataset.k); sel.classList.remove('sel'); sel = null; put('m:' + ex.dataset.id, [...st]); paint();
+    }));
+    paint();
+  });
+
+  // ---------- syllables: read, then tap to check ----------
+  $$('.ex.syl').forEach(ex => {
+    const st = new Set(get('s:' + ex.dataset.id, []));
+    const ss = $$('.sy', ex);
+    ss.forEach((s, i) => {
+      s.insertAdjacentHTML('beforeend', `<span class="tr">${s.dataset.tr}</span>`);
+      if (i === 0) s.classList.add('demo');
+      if (i === 0 || st.has(i)) s.classList.add('shown');
+      s.addEventListener('click', () => {
+        s.classList.add('shown'); st.add(i); put('s:' + ex.dataset.id, [...st]);
+        if (ss.every(x => x.classList.contains('shown'))) solved(ex);
+      });
+    });
+    if (ss.every(x => x.classList.contains('shown'))) solved(ex);
+  });
+
+  // ---------- writing with the finger ----------
+  $$('.ex.trace').forEach(ex => {
+    $$('.tbox', ex).forEach(box => {
+      const cv = box.querySelector('canvas'), cx = cv.getContext('2d');
+      const fit = () => {
+        const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+        cv.width = r.width * d; cv.height = r.height * d; cx.setTransform(d, 0, 0, d, 0, 0);
+        cx.lineWidth = 7; cx.lineCap = cx.lineJoin = 'round'; cx.strokeStyle = '#1F4E99';
+      };
+      fit(); window.addEventListener('resize', fit);
+      let down = false;
+      const pt = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+      cv.addEventListener('pointerdown', e => { down = true; cv.setPointerCapture(e.pointerId); cx.beginPath(); cx.moveTo(...pt(e)); });
+      cv.addEventListener('pointermove', e => { if (down) { cx.lineTo(...pt(e)); cx.stroke(); } });
+      ['pointerup', 'pointercancel'].forEach(t => cv.addEventListener(t, () => { down = false; }));
+      box.querySelector('.clr').addEventListener('click', () => cx.clearRect(0, 0, cv.width, cv.height));
+    });
+    ex.querySelector('.klar').addEventListener('click', () => solved(ex));
+  });
+
+  // ---------- on-screen Hebrew keyboard (Israeli layout) ----------
+  const ROWS = ['ק ר א ט ו ן ם פ', 'ש ד ג כ ע י ח ל ך ף', 'ז ס ב ה נ מ צ ת ץ'];
+  let field = null;
+  const kb = document.createElement('div');
+  kb.className = 'kb'; kb.setAttribute('dir', 'rtl');
+  kb.innerHTML = ROWS.map(r => '<div class="kr">' + r.split(' ').map(c => `<button type="button" class="k">${c}</button>`).join('') + '</div>').join('')
+    + '<div class="kr"><button type="button" class="k wide" data-f="ok">✓ סִיַּמְתִּי</button><button type="button" class="k wide" data-f="sp">רֶוַח</button><button type="button" class="k" data-f="bs">⌫</button></div>';
+  document.body.appendChild(kb);
+  const show = f => { $$('.tin.on,.namefield.on').forEach(x => x.classList.remove('on')); field = f; if (f) { f.classList.add('on'); kb.classList.add('open'); setTimeout(() => f.scrollIntoView({ block: 'center', behavior: 'smooth' }), 50); } else kb.classList.remove('open'); };
+  kb.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || !field) return;
+    const f = b.dataset.f;
+    if (f === 'ok') return show(null);
+    let v = field.dataset.v || '';
+    v = f === 'bs' ? v.slice(0, -1) : v + (f === 'sp' ? ' ' : b.textContent);
+    field.dataset.v = v; field.textContent = v; field.dispatchEvent(new Event('typed'));
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.kb,.tin,.namefield')) show(null); });
+
+  // typing exercises: each .ti has a .tin field; the answer is compared without nikud and spaces at the ends
+  $$('.ex.type').forEach(ex => {
+    const st = get('t:' + ex.dataset.id, {});
+    const items = $$('.ti', ex);
+    const check = () => { if (items.every(t => t.classList.contains('ok'))) solved(ex); };
+    items.forEach((t, i) => {
+      const f = t.querySelector('.tin');
+      const test = () => t.classList.toggle('ok', plain(f.dataset.v || '') === plain(t.dataset.ans));
+      if (i === 0) { f.dataset.v = plain(t.dataset.ans); t.classList.add('demo'); t.insertAdjacentHTML('afterbegin', demoTag()); }
+      else { f.dataset.v = st[i] || ''; f.addEventListener('click', () => show(f)); }
+      f.textContent = f.dataset.v;
+      f.addEventListener('typed', () => { st[i] = f.dataset.v; put('t:' + ex.dataset.id, st); test(); check(); });
+      test();
+    });
+    check();
+  });
+
+  // my name: saved for the whole book (heb:name), shown wherever there is a .myname
+  const nameKey = 'heb:name';
+  const myName = () => { try { return localStorage.getItem(nameKey) || ''; } catch (e) { return ''; } };
+  const showName = () => $$('.myname').forEach(s => { s.textContent = myName() || '…'; });
+  $$('.namefield').forEach(f => {
+    f.dataset.v = myName(); f.textContent = f.dataset.v;
+    f.addEventListener('click', () => show(f));
+    f.addEventListener('typed', () => {
+      try { localStorage.setItem(nameKey, f.dataset.v); } catch (e) { /* ignore */ }
+      showName();
+      const ex = f.closest('.ex'); if (ex && plain(f.dataset.v).length > 1) solved(ex);
+    });
+  });
+  showName();
+
+  // inside an embedded viewer (e.g. a claude.ai artifact) there is no PDF and no download
+  // PDF link: hidden inside an artifact (no downloads) and when the PDF is not on the server (public site without PDFs)
+  $$('.pdflink').forEach(l => {
+    const hide = () => { l.style.display = 'none'; };
+    if (window.self !== window.top) return hide();
+    fetch(l.href, { method: 'HEAD' }).then(r => { if (!r.ok) hide(); }).catch(hide);
+  });
+
+  // ---------- "Jag kan" ----------
+  const jk = get('jk', {});
+  $$('.jk input').forEach((c, i) => {
+    c.checked = !!jk[i];
+    c.addEventListener('change', () => { jk[i] = c.checked; put('jk', jk); });
+  });
+
+  // ---------- start again ----------
+  const reset = document.getElementById('reset');
+  // two taps instead of confirm() (confirm does not work inside an embedded page)
+  let armed = 0;
+  if (reset) reset.addEventListener('click', () => {
+    if (Date.now() - armed > 4000) { armed = Date.now(); reset.dataset.t = reset.dataset.t || reset.textContent; reset.textContent = 'Tryck igen för att radera alla svar i kapitlet'; setTimeout(() => { reset.textContent = reset.dataset.t; }, 4000); return; }
+    Object.keys(localStorage).filter(k => k.startsWith(`heb:${CH}:`)).forEach(k => localStorage.removeItem(k));
+    location.reload();
+  });
+
+  $$('.ex.done').forEach(e => e.classList.remove('justdone'));
+  stars();
+})();

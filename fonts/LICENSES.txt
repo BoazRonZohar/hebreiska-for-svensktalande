@@ -1,0 +1,15 @@
+Fonts in this folder (for personal/teaching use in this project)
+
+HadasimCLM-Regular.ttf, HadasimCLM-Bold.ttf
+  Culmus project (Hebrew fonts), GPL-2 – Debian/Ubuntu package "culmus".
+
+Andika-Regular.ttf, Andika-Bold.ttf
+  SIL International, SIL Open Font License 1.1 – package "fonts-sil-andika".
+
+KtavYadSchool.otf
+  Derived from "Ktav Yad CLM" (Culmus fancy fonts, Maxim Iorsh, GPL-2 – package "culmus-fancy").
+  Change: the cursive alef was rebuilt as a short bar + C, the same height as the other
+  letters (the school model used in the etze.co.il writing sheets). Script: build/tools/fix_alef_fontforge.py
+
+NotoColorEmoji.ttf
+  Google Noto Color Emoji, SIL Open Font License 1.1.
