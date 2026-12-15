@@ -189,3 +189,9 @@ section.part > h2 { margin: 0 0 10px; color: var(--blue); font-size: 26px; borde
 /* chapter 8: same sound */
 .vowels.same .vbox { flex-basis: 150px; }
 .vowels.same .vd { color: var(--orange); font-weight: bold; font-size: 16px; }
+/* chapter 9: dagesh pairs */
+.vowels.dag .vbox { flex-basis: 200px; display: flex; }
+.vowels.dag .dgc { flex: 1; }
+.vowels.dag .dgc + .dgc { border-right: 1px dashed var(--line); }
+.vowels.dag .vb { font-size: 56px; }
+.vowels.dag .vd { color: var(--orange); font-weight: bold; font-size: 16px; }
