@@ -143,6 +143,23 @@
     if (ss.every(x => x.classList.contains('shown'))) solved(ex);
   });
 
+  // ---------- read and tap all the right words (e.g. all the animals) ----------
+  $$('.ex.sel').forEach(ex => {
+    const st = new Set(get('w:' + ex.dataset.id, []));
+    const ws = $$('.sw', ex);
+    const first = ws.findIndex(w => w.dataset.ok);
+    const check = () => { if (ws.every(w => !w.dataset.ok || w.classList.contains('ok'))) solved(ex); };
+    ws.forEach((w, i) => {
+      if (i === first) { w.classList.add('demo'); st.add(i); }
+      if (st.has(i)) w.classList.add('ok');
+      w.addEventListener('click', () => {
+        if (!w.dataset.ok) return wrong(w);
+        w.classList.add('ok'); st.add(i); put('w:' + ex.dataset.id, [...st]); check();
+      });
+    });
+    check();
+  });
+
   // ---------- writing with the finger ----------
   $$('.ex.trace').forEach(ex => {
     $$('.tbox', ex).forEach(box => {

@@ -200,3 +200,19 @@ section.part > h2 { margin: 0 0 10px; color: var(--blue); font-size: 26px; borde
 .vowels.pg .vx { border-top: 0; font-size: 30px; }
 .vowels.pg .vd { font-size: 15px; }
 .pick.words.lat .po { font-family: BkSwe; font-size: 20px; white-space: nowrap; direction: ltr; }
+/* chapter 12: review */
+.sylrow .vlab { font-family: BkSwe; font-weight: bold; color: var(--orange); font-size: 22px; align-self: center; min-width: 26px; text-align: center; }
+.sel .swrap { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.sw { font-size: 28px; padding: 4px 14px; border: 2px solid var(--line); border-radius: 12px; background: #fff; min-height: 52px; }
+.sw.ok { border-color: var(--green); background: #E3F5EA; box-shadow: 0 0 0 3px var(--green) inset; }
+.sw.demo { border-style: dashed; }
+.mp.cur { font-family: BkCur; }
+.cert { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; border: 3px solid var(--orange); border-radius: 16px; background: #FFF4E8; padding: 10px 14px; margin: 12px 0; font-size: 28px; font-weight: bold; }
+.cert .emo { font-size: 44px; }
+.cert .sv { display: block; font-size: 15px; font-weight: normal; }
+.cert .nm { font-size: 20px; font-weight: normal; display: flex; align-items: center; gap: 8px; }
+.pick.words.five .popts { flex-wrap: wrap; }
+.pick.words.five .po { min-width: 52px; padding: 0 6px; }
+.sylrow.v { flex-wrap: nowrap; gap: 6px; }
+.sylrow.v .sy { min-width: 0; flex: 1 1 0; padding: 2px 2px 0; }
+.sylrow.v .vlab { min-width: 18px; }
