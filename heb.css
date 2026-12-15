@@ -181,3 +181,8 @@ section.part > h2 { margin: 0 0 10px; color: var(--blue); font-size: 26px; borde
   .dl .sv { padding-right: 0; }
 }
 @media print { .kb, .top .home, .foot .tools { display: none; } body { background: #fff; } }
+/* chapter 7: final letters */
+.big.fin { background: #FFF4E8; border-color: var(--orange); }
+.vowels.finals .vbox { flex-basis: 90px; }
+.vowels.finals .vb { font-size: 46px; white-space: nowrap; }
+.vowels.finals .vb .arr { font-family: BkSwe; font-size: 20px; color: #999; vertical-align: middle; }
