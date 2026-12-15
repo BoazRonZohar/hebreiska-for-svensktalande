@@ -234,3 +234,51 @@ section.part > h2 { margin: 0 0 10px; color: var(--blue); font-size: 26px; borde
 .chnav a .sv { font-size: 15px; color: inherit; opacity: .85; }
 @media print { .chnav { display: none; } }
 .chnav a[hidden] { display: none; }
+/* chapter 0 (מָבוֹא, 15.12.2026): letter table, geresh, nikud grouped by sound, same sound */
+.legend { display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap; font-size: 18px; margin: 0 0 10px; }
+.legend > span { white-space: nowrap; }
+.legend .lgp { font-size: 26px; }
+.legend .lgc { font-family: BkCur; font-size: 28px; color: var(--blue); }
+.legend .lgf { display: inline-block; width: 26px; height: 18px; background: #F1F1F1; border: 2px dashed #aaa; border-radius: 4px; vertical-align: middle; }
+.abc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.lc { border: 2px solid var(--line); border-radius: 14px; background: #fff; padding: 4px 6px 8px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.lc.fin { background: #F1F1F1; border: 2px dashed #aaa; }
+.lc .lg { display: flex; justify-content: center; align-items: baseline; gap: 16px; line-height: 1.25; }
+.lc .lp { font-size: 50px; }
+.lc .lcur { font-family: BkCur; font-size: 52px; color: var(--blue); }
+.lc .ln { font-size: 20px; font-weight: bold; color: var(--blue); }
+.lc .lsnd { font-family: BkSwe; font-size: 15px; direction: ltr; line-height: 1.45; color: #333; }
+.lc .lsnd b { color: var(--orange); }
+.lc .lsnd small { color: #666; font-size: 13px; }
+.lc .lsnd .heb { font-family: BkHeb; font-size: 1.4em; line-height: 1; }
+.lc .rw, .same0 .rw { background: var(--soft); border-radius: 12px; border: 0; font-size: 24px; padding: 0 10px 0 26px; margin-top: 4px; }
+.g3 .lc { justify-content: center; }
+.vg { display: flex; gap: 10px; align-items: stretch; margin-bottom: 10px; }
+.vg .vgl { flex: 0 0 96px; font-family: BkSwe; direction: ltr; display: flex; align-items: center; justify-content: center; text-align: center; background: #FFF4E5; border-radius: 14px; font-size: 15px; padding: 4px; }
+.vg .vgl b { color: var(--orange); font-size: 1.25em; }
+.vg .vowels { flex: 1; }
+.vowels.nk .vbox { flex-basis: 120px; cursor: pointer; }
+.vowels.nk .vb { font-size: 58px; }
+.vowels.nk .vn { font-size: 18px; }
+.vowels.nk .vd b, .same0 .vd { color: var(--orange); }
+.same0 .vbox { flex-basis: 220px; }
+.same0 .vd { font-weight: bold; font-size: 18px; }
+.same0 .sph { display: flex; }
+.same0 .spi { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 0 4px 6px; }
+.same0 .spi + .spi { border-right: 1px dashed var(--line); }
+.same0 .vb { font-size: 56px; }
+.vowels.finals .vb .fin { color: var(--orange); }
+@media (max-width: 560px) {
+  .abc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lc .lp { font-size: 42px; } .lc .lcur { font-size: 44px; }
+  .lc .ln { font-size: 18px; } .lc .ln .spk { padding: 0 1px; }
+  .vg { flex-direction: column; gap: 6px; } .vg .vgl { flex-basis: auto; }
+  .vowels.nk .vbox { flex-basis: 88px; padding: 2px; } .vowels.nk .vn { font-size: 15px; } .vowels.nk .vb { font-size: 50px; } .vowels.nk .vx { font-size: 20px; }
+}
+/* two pronunciations of ח and ר (15.12.2026): chapter 0 letter table and the hero of chapters 4 and 10 */
+.two { margin-top: 6px; }
+.two .tn { font-family: BkSwe; direction: ltr; font-size: 13px; color: #555; line-height: 1.35; margin-bottom: 4px; }
+.two .tn b { color: var(--orange); }
+.two .tb { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+.two .rw { background: var(--soft); border-radius: 12px; border: 0; font-size: 20px; padding: 2px 8px 2px 24px; }
+.two .rw .sv { display: block; font-size: 12px; }
