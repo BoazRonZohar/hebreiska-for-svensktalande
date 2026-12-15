@@ -89,6 +89,10 @@ section.part > h2 { margin: 0 0 10px; color: var(--blue); font-size: 26px; borde
 .vbox .vb { font-size: 76px; line-height: 1.2; color: var(--blue); }
 .vbox .vn { font-weight: bold; font-size: 22px; }
 .vbox .vd { font-family: BkSwe; font-size: 14px; color: #555; }
+.vbox .vd { direction: ltr; }
+.vbox .vd .heb { font-family: BkHeb; font-size: 1.3em; unicode-bidi: isolate; }
+.vbox .vx { font-size: 22px; margin-top: 4px; padding-top: 2px; border-top: 1px dashed var(--line); }
+.vbox .vx .sv { display: block; font-size: 13px; }
 .vsound { flex: 2 1 220px; font-family: BkSwe, sans-serif; direction: ltr; text-align: left; font-size: 17px; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
 .vsound .heb { font-family: BkHeb; font-size: 1.35em; unicode-bidi: isolate; }
 .vsound .same { color: var(--orange); font-weight: bold; font-size: 20px; }
