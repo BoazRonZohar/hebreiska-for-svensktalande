@@ -239,6 +239,20 @@
     fetch(l.href, { method: 'HEAD' }).then(r => { if (!r.ok) hide(); }).catch(hide);
   });
 
+  // ---------- end of the chapter: "home" and "next chapter" (the next one only if it exists yet) ----------
+  const cm = location.pathname.match(/kapitel-(\d+)\.html$/);
+  const foot = document.querySelector('.foot');
+  if (cm && foot) {
+    const n = +cm[1] + 1, nf = `kapitel-${String(n).padStart(2, '0')}.html`;
+    const nav = document.createElement('nav');
+    nav.className = 'chnav';
+    nav.innerHTML = `<a href="index.html"><span>⌂ בַּיִת</span><span class="sv">Hem – alla kapitel</span></a>` +
+      `<a class="next" href="${nf}" hidden><span>לַפֶּרֶק הַבָּא ←</span><span class="sv">Nästa kapitel (${n})</span></a>`;
+    foot.before(nav);
+    const next = nav.querySelector('.next');
+    fetch(nf, { method: 'HEAD' }).then(r => { if (r.ok) next.hidden = false; }).catch(() => {});
+  }
+
   // ---------- "Jag kan" ----------
   const jk = get('jk', {});
   $$('.jk input').forEach((c, i) => {
