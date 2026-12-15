@@ -195,3 +195,8 @@ section.part > h2 { margin: 0 0 10px; color: var(--blue); font-size: 26px; borde
 .vowels.dag .dgc + .dgc { border-right: 1px dashed var(--line); }
 .vowels.dag .vb { font-size: 56px; }
 .vowels.dag .vd { color: var(--orange); font-weight: bold; font-size: 16px; }
+/* chapter 10: patach gnuva */
+.vowels.pg .vbox { flex-basis: 100px; cursor: pointer; }
+.vowels.pg .vx { border-top: 0; font-size: 30px; }
+.vowels.pg .vd { font-size: 15px; }
+.pick.words.lat .po { font-family: BkSwe; font-size: 20px; white-space: nowrap; direction: ltr; }
