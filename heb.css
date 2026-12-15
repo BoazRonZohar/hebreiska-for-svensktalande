@@ -186,3 +186,6 @@ section.part > h2 { margin: 0 0 10px; color: var(--blue); font-size: 26px; borde
 .vowels.finals .vbox { flex-basis: 90px; }
 .vowels.finals .vb { font-size: 46px; white-space: nowrap; }
 .vowels.finals .vb .arr { font-family: BkSwe; font-size: 20px; color: #999; vertical-align: middle; }
+/* chapter 8: same sound */
+.vowels.same .vbox { flex-basis: 150px; }
+.vowels.same .vd { color: var(--orange); font-weight: bold; font-size: 16px; }
