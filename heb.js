@@ -86,7 +86,7 @@
     const check = () => { if (qs.every((q, i) => i === 0 || st.has(i))) solved(ex); };
     qs.forEach((q, i) => {
       const box = document.createElement('div'); box.className = 'popts';
-      q.dataset.opts.split(' ').forEach(o => {
+      q.dataset.opts.split(q.dataset.opts.includes('|') ? '|' : ' ').forEach(o => {   // | when an option has a space (Part B)
         const b = document.createElement('button'); b.type = 'button'; b.className = 'po emo'; b.textContent = o;
         if ((i === 0 || st.has(i)) && o === q.dataset.ok) b.classList.add('ok');
         b.addEventListener('click', () => {
@@ -157,6 +157,34 @@
         w.classList.add('ok'); st.add(i); put('w:' + ex.dataset.id, [...st]); check();
       });
     });
+    check();
+  });
+
+  // ---------- fill (Part B, 16.12.2026): tap a word, then the cell or the column where it belongs ----------
+  $$('.ex.fill').forEach(ex => {
+    const st = new Set(get('f:' + ex.dataset.id, []));
+    const cs = $$('.fc', ex), zs = $$('.fz', ex);
+    let sel = null;
+    const put1 = (c, z) => {
+      if (z.classList.contains('one')) { z.textContent = c.textContent; z.classList.add('ok'); }
+      else { const s = document.createElement('span'); s.className = 'fp'; s.textContent = c.textContent; z.appendChild(s); }
+      if (c.classList.contains('demo')) (z.classList.contains('one') ? z : z.lastChild).classList.add('demo');
+      c.classList.add('used'); c.classList.remove('sel');
+    };
+    const free = k => zs.find(z => z.dataset.k === k && !(z.classList.contains('one') && z.classList.contains('ok')));
+    const check = () => { if (cs.every(c => c.classList.contains('used'))) solved(ex); };
+    cs.forEach((c, i) => {
+      if (c.classList.contains('demo') || st.has(i)) { const z = free(c.dataset.k); if (z) put1(c, z); }
+      c.addEventListener('click', () => {
+        if (c.classList.contains('used')) return;
+        cs.forEach(x => x.classList.remove('sel')); c.classList.add('sel'); sel = c;
+      });
+    });
+    zs.forEach(z => z.addEventListener('click', () => {
+      if (!sel || (z.classList.contains('one') && z.classList.contains('ok'))) return;
+      if (z.dataset.k !== sel.dataset.k) return wrong(z);
+      st.add(cs.indexOf(sel)); put('f:' + ex.dataset.id, [...st]); put1(sel, z); sel = null; check();
+    }));
     check();
   });
 
@@ -243,14 +271,17 @@
   const cm = location.pathname.match(/kapitel-(\d+)\.html$/);
   const foot = document.querySelector('.foot');
   if (cm && foot) {
+    // 16.12.2026: each part has its own page (Del A = index.html, Del B = del-b.html); after chapter 12 comes the title page of Part B
     const n = +cm[1] + 1, nf = `kapitel-${String(n).padStart(2, '0')}.html`;
+    const home = n > 13 ? 'del-b.html' : 'index.html';
     const nav = document.createElement('nav');
     nav.className = 'chnav';
-    nav.innerHTML = `<a href="index.html"><span>⌂ בַּיִת</span><span class="sv">Hem – alla kapitel</span></a>` +
-      `<a class="next" href="${nf}" hidden><span>לַפֶּרֶק הַבָּא ←</span><span class="sv">Nästa kapitel (${n})</span></a>`;
+    nav.innerHTML = `<a href="${home}"><span>⌂ בַּיִת</span><span class="sv">Hem – alla kapitel</span></a>` +
+      (n === 13 ? `<a class="next" href="del-b.html"><span>לְחֵלֶק ב׳ ←</span><span class="sv">Till del B</span></a>`
+        : `<a class="next" href="${nf}" hidden><span>לַפֶּרֶק הַבָּא ←</span><span class="sv">Nästa kapitel (${n})</span></a>`);
     foot.before(nav);
-    const next = nav.querySelector('.next');
-    fetch(nf, { method: 'HEAD' }).then(r => { if (r.ok) next.hidden = false; }).catch(() => {});
+    const next = nav.querySelector('.next[hidden]');
+    if (next) fetch(nf, { method: 'HEAD' }).then(r => { if (r.ok) next.hidden = false; }).catch(() => {});
   }
 
   // ---------- "Jag kan" ----------

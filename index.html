@@ -6,25 +6,10 @@
 <title>עברית לדוברי שוודית · Hebreiska för svensktalande</title>
 <meta name="claude:search" content="Interactive Hebrew workbook for Swedish-speaking children: a list of chapters, each a page of exercises. Children read Hebrew letters and words, tap pictures, write with a finger and type with an on-screen Hebrew keyboard. Like a digital exercise book or reading primer.">
 <link rel="stylesheet" href="heb.css">
-<style>
-.cover { border: 6px solid var(--blue); border-radius: 24px; background: #fff; text-align: center; padding: 22px 14px 16px; margin: 14px 0; display: flex; flex-direction: column; align-items: center; }
-.cover .ttl { margin: 0; font-size: 40px; font-weight: bold; color: var(--blue); line-height: 1.2; }
-.cover .tpart { margin-top: 10px; background: var(--orange); color: #fff; font-size: 28px; font-weight: bold; padding: 2px 26px; border-radius: 12px; }
-.cover .tsw { margin-top: 10px; font-family: BkSwe, sans-serif; font-size: 18px; color: #444; direction: ltr; }
-.cover .tart { width: 100%; max-width: 640px; height: auto; margin: 16px 0 12px; border-radius: 10px; }
-.cover .tby { font-size: 17px; color: #555; }
-.cover .tau { font-size: 26px; font-weight: bold; color: var(--blue); }
-.cover .tau2 { font-family: BkSwe, sans-serif; font-size: 17px; color: var(--blue); direction: ltr; }
-.cover .tnote { margin-top: 10px; font-family: BkSwe, sans-serif; font-size: 14px; color: #888; direction: ltr; }
-@media (max-width: 560px) { .cover .ttl { font-size: 30px; } .cover .tpart { font-size: 22px; } .cover .tau { font-size: 22px; } }
-.list a { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; padding: 10px 6px; border-bottom: 1px dashed var(--line); }
-.list .chip { background: var(--blue); color: #fff; border-radius: 8px; padding: 0 10px; font-weight: bold; font-size: 17px; white-space: nowrap; }
-.list .t { font-size: 26px; font-weight: bold; color: var(--blue); }
-.soon { color: #999; font-family: BkSwe, sans-serif; font-size: 16px; text-align: center; padding: 10px; }
-</style>
 </head>
 <body>
 <main>
+  <nav class="parts"><a class="on" href="index.html"><span>חֵלֶק א׳</span><span class="sv">Del A</span></a><a href="del-b.html"><span>חֵלֶק ב׳</span><span class="sv">Del B</span></a></nav>
   <!-- the book's title page (build/titel.py): text exactly as the author gave it, without nikud -->
   <section class="cover">
     <h1 class="ttl">עברית לדוברי שוודית</h1>
@@ -37,7 +22,7 @@
     <div class="tnote">Interaktiv version</div>
   </section>
   <section class="part">
-    <h2>חֵלֶק א׳ <span class="sv">Del A</span></h2>
+    <h2>תֹּכֶן הָעִנְיָנִים · חֵלֶק א׳ <span class="sv">Innehåll · Del A</span></h2>
     <div class="list">
       <a href="kapitel-00.html"><span class="chip">פֶּרֶק 0</span><span class="t">מָבוֹא</span><span class="sv">Introduktion – alfabetet och nikud</span></a>
       <a href="kapitel-01.html"><span class="chip">פֶּרֶק 1</span><span class="t">א ב</span><span class="sv">Bokstäverna alef och bet</span></a>
@@ -53,7 +38,7 @@
       <a href="kapitel-11.html"><span class="chip">פֶּרֶק 11</span><span class="t">ש ת</span><span class="sv">Bokstäverna sjin, sin och tav</span></a>
       <a href="kapitel-12.html"><span class="chip">פֶּרֶק 12</span><span class="t">חֲזָרָה</span><span class="sv">Repetition – sista kapitlet i del A</span></a>
     </div>
-    <div class="soon">Fler kapitel kommer.</div>
+    <a class="gopart" href="del-b.html"><span>לְחֵלֶק ב׳ ←</span><span class="sv">Till del B (kapitel 13–29)</span></a>
   </section>
   <div class="foot"><div>כל הזכויות שמורות לד״ר בועז רון זוהר ©</div><div dir="ltr">© Dr. Boaz Ron Zohar · All rights reserved</div></div>
 </main>
