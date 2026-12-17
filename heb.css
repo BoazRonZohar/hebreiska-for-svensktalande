@@ -453,3 +453,41 @@ table.cal td, table.cal th { width: 40px; height: 32px; text-align: center; font
 .pick.seven .popts .po { font-size: 18px; padding: 4px 8px; }
 table.apx td, table.apx th { font-size: 17px; white-space: nowrap; padding: 3px 6px; }
 .lbl .ctag { text-decoration: none; }
+
+/* ---------- Part C – holidays (16.12.2026, tools/buildc.py) ---------- */
+.hcards { grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }
+.pcard svg.hic { display: block; width: 64px; height: 64px; margin: 8px auto 0; }
+.hscene { text-align: center; margin: 8px 0; }
+.hscene svg { width: 100%; max-width: 560px; height: auto; }
+.mp.pic svg.hic { display: block; width: 52px; height: 52px; margin: 0 auto; }
+.ti svg.hic { width: 48px; height: 48px; vertical-align: middle; }
+.ti .q .sv { margin: 0 6px; }
+.pq .w svg.hic { width: 64px; height: 64px; vertical-align: middle; }
+.pick.rid .pq .w, .pick.map .pq .w { font-size: 22px; }
+.ytw { overflow-x: auto; }
+.yt { border-collapse: collapse; width: 100%; }
+.yt th { font-size: 17px; color: #555; border-bottom: 2px solid var(--line); padding: 2px 6px; }
+.yt td { border-bottom: 1px dashed var(--line); padding: 3px 6px; text-align: center; }
+.yt svg.hic { display: block; width: 42px; height: 42px; margin: 0 auto; }
+.yt .rw { position: relative; background: var(--soft); border: 0; border-radius: 10px; font-family: BkHeb; font-size: 22px; font-weight: bold; color: var(--blue); padding: 0 10px 0 24px; cursor: pointer; white-space: nowrap; }
+.yt .yd { font-size: 18px; white-space: nowrap; }
+.yt .yd .sv { display: block; font-size: 13px; }
+.hmap { border-collapse: collapse; margin: 8px auto; direction: ltr; }
+.hmap td { width: 50px; height: 50px; border: 2px solid var(--line); text-align: center; font-size: 30px; background: #fff; }
+.hmap td b { color: var(--blue); }
+.hmap td.st { background: #FFF4E5; }
+.fsw { display: inline-block; width: 16px; height: 16px; border-radius: 4px; margin-inline-end: 6px; vertical-align: middle; border: 1px solid #0002; }
+.afp { position: relative; display: inline-block; width: 96px; height: 86px; vertical-align: middle; }
+.afp .afo { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); font-size: 48px; line-height: 1; z-index: 2; }
+.afp svg.afi { position: absolute; width: 34px; height: 34px; left: 50%; transform: translateX(-50%); }
+.afp.afon svg.afi { bottom: 50px; z-index: 3; }
+.afp.afun .afo { bottom: 30px; }
+.afp.afun svg.afi { bottom: 0; }
+.afp.afnx .afo { left: 32%; }
+.afp.afnx svg.afi { left: 82%; bottom: 4px; }
+.afp.afbh svg.afi { bottom: 34px; left: 62%; z-index: 1; }
+@media (max-width: 560px) { .hmap td { width: 42px; height: 42px; font-size: 24px; } .yt .rw { font-size: 19px; } }
+.pick.af .pq .w { font-size: 24px; white-space: nowrap; }
+.pick.af .afp { display: block; margin: 0 auto 4px; }
+.yt .yd .sv { white-space: normal; }
+@media (max-width: 560px) { .yt td { padding: 3px 3px; } .yt .rw { padding: 0 6px 0 20px; } }

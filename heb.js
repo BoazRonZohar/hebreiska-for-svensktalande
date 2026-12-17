@@ -234,8 +234,9 @@
     const check = () => { if (items.every(t => t.classList.contains('ok'))) solved(ex); };
     items.forEach((t, i) => {
       const f = t.querySelector('.tin');
-      const test = () => t.classList.toggle('ok', plain(f.dataset.v || '') === plain(t.dataset.ans));
-      if (i === 0) { f.dataset.v = plain(t.dataset.ans); t.classList.add('demo'); t.insertAdjacentHTML('afterbegin', demoTag()); }
+      const anss = t.dataset.ans.split('|').map(plain);   // 16.12.2026: data-ans="חיטה|חטה" – more than one right spelling
+      const test = () => t.classList.toggle('ok', anss.includes(plain(f.dataset.v || '')));
+      if (i === 0) { f.dataset.v = anss[0]; t.classList.add('demo'); t.insertAdjacentHTML('afterbegin', demoTag()); }
       else { f.dataset.v = st[i] || ''; f.addEventListener('click', () => show(f)); }
       f.textContent = f.dataset.v;
       f.addEventListener('typed', () => { st[i] = f.dataset.v; put('t:' + ex.dataset.id, st); test(); check(); });
@@ -268,16 +269,17 @@
   });
 
   // ---------- end of the chapter: "home" and "next chapter" (the next one only if it exists yet) ----------
-  const cm = location.pathname.match(/kapitel-(\d+)\.html$/);
+  const cm = location.pathname.match(/(kapitel|hag)-(\d+)\.html$/);
   const foot = document.querySelector('.foot');
   if (cm && foot) {
     // 16.12.2026: each part has its own page (Del A = index.html, Del B = del-b.html); after chapter 12 comes the title page of Part B
-    const n = +cm[1] + 1, nf = `kapitel-${String(n).padStart(2, '0')}.html`;
-    const home = n > 13 ? 'del-b.html' : 'index.html';
+    // 16.12.2026: Part C (holidays) has its own numbering 1–13 in hag-NN.html, home del-c.html
+    const hag = cm[1] === 'hag', n = +cm[2] + 1, nf = `${cm[1]}-${String(n).padStart(2, '0')}.html`;
+    const home = hag ? 'del-c.html' : n > 13 ? 'del-b.html' : 'index.html';
     const nav = document.createElement('nav');
     nav.className = 'chnav';
     nav.innerHTML = `<a href="${home}"><span>⌂ בַּיִת</span><span class="sv">Hem – alla kapitel</span></a>` +
-      (n === 13 ? `<a class="next" href="del-b.html"><span>לְחֵלֶק ב׳ ←</span><span class="sv">Till del B</span></a>`
+      (n === 13 && !hag ? `<a class="next" href="del-b.html"><span>לְחֵלֶק ב׳ ←</span><span class="sv">Till del B</span></a>`
         : `<a class="next" href="${nf}" hidden><span>לַפֶּרֶק הַבָּא ←</span><span class="sv">Nästa kapitel (${n})</span></a>`);
     foot.before(nav);
     const next = nav.querySelector('.next[hidden]');
