@@ -7,6 +7,7 @@
 //   .type  – write with the on-screen Hebrew keyboard (.ti data-ans, compared without nikud)
 //   .syl   – read syllables, tap to check (.sy data-tr)
 //   .trace – write with the finger on a canvas over a grey letter; "klar" gives the star
+//   .cross – picture crossword (.xw grid, typed with the on-screen keyboard; 27.12.2026)
 // The first item of every exercise is a solved example (class demo), as in the printed book.
 (function () {
   'use strict';
@@ -216,16 +217,30 @@
   kb.innerHTML = ROWS.map(r => '<div class="kr">' + r.split(' ').map(c => `<button type="button" class="k">${c}</button>`).join('') + '</div>').join('')
     + '<div class="kr"><button type="button" class="k wide" data-f="ok">✓ סִיַּמְתִּי</button><button type="button" class="k wide" data-f="sp">רֶוַח</button><button type="button" class="k" data-f="bs">⌫</button></div>';
   document.body.appendChild(kb);
-  const show = f => { $$('.tin.on,.namefield.on').forEach(x => x.classList.remove('on')); field = f; if (f) { f.classList.add('on'); kb.classList.add('open'); setTimeout(() => f.scrollIntoView({ block: 'center', behavior: 'smooth' }), 50); } else kb.classList.remove('open'); };
+  // a crossword grid is a field too: it has its own key handler (_key) and is told when it loses the keyboard (_off)
+  const show = f => {
+    if (field && field !== f && field._off) field._off();
+    $$('.tin.on,.namefield.on,.xw.on').forEach(x => x.classList.remove('on')); field = f;
+    if (f) { f.classList.add('on'); kb.classList.add('open'); if (!f._key) setTimeout(() => f.scrollIntoView({ block: 'center', behavior: 'smooth' }), 50); }
+    else kb.classList.remove('open');
+  };
   kb.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b || !field) return;
     const f = b.dataset.f;
     if (f === 'ok') return show(null);
+    if (field._key) return field._key(f === 'bs' ? 'bs' : f === 'sp' ? ' ' : b.textContent);
     let v = field.dataset.v || '';
     v = f === 'bs' ? v.slice(0, -1) : v + (f === 'sp' ? ' ' : b.textContent);
     field.dataset.v = v; field.textContent = v; field.dispatchEvent(new Event('typed'));
   });
-  document.addEventListener('click', e => { if (!e.target.closest('.kb,.tin,.namefield')) show(null); });
+  document.addEventListener('click', e => { if (!e.target.closest('.kb,.tin,.namefield,.xw')) show(null); });
+  // a computer with a Hebrew keyboard can type into the crossword as well
+  document.addEventListener('keydown', e => {
+    if (!field || !field._key || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === 'Backspace') { e.preventDefault(); field._key('bs'); }
+    else if (/^[א-ת]$/.test(e.key)) { e.preventDefault(); field._key(e.key); }
+    else if (e.key === 'Escape') show(null);
+  });
 
   // typing exercises: each .ti has a .tin field; the answer is compared without nikud and spaces at the ends
   $$('.ex.type').forEach(ex => {
@@ -243,6 +258,86 @@
       test();
     });
     check();
+  });
+
+  // ---------- picture crossword (27.12.2026) ----------
+  // .xw = the grid (--n columns, right to left), data-words = [[cell index, …], …] in clue order, data-demo = the solved word.
+  // .xq data-w = a clue (picture + arrow), .xl data-a = a letter cell (answer without final letters), .xb = nothing.
+  // Tap a picture or a cell: its word turns yellow; type with the on-screen keyboard. A right word turns green and stays.
+  // Final letters count as the ordinary ones; a letter is shown final only in the last cell of every word it belongs to.
+  const SOF = { 'כ': 'ך', 'מ': 'ם', 'נ': 'ן', 'פ': 'ף', 'צ': 'ץ' };
+  const unsof = c => ({ 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' }[c] || c);
+  $$('.ex.cross').forEach(ex => {
+    const g = ex.querySelector('.xw'), cs = [...g.children], qs = $$('.xq', g);
+    const W = JSON.parse(g.dataset.words), demo = +g.dataset.demo;
+    const of = {}; W.forEach((w, k) => w.forEach(i => (of[i] = of[i] || []).push(k)));
+    const val = {};
+    const saved = get('x:' + ex.dataset.id, {});
+    Object.keys(saved).forEach(i => { if (of[i]) val[i] = saved[i]; });
+    W[demo].forEach(i => { val[i] = cs[i].dataset.a; cs[i].classList.add('demo'); });
+    const right = k => W[k].every(i => val[i] === cs[i].dataset.a);
+    const locked = i => of[i].some(k => k === demo || right(k));
+    const fin = i => of[i].every(k => W[k][W[k].length - 1] === i);
+    let cur = -1, pos = -1;
+    const paint = () => {
+      const ok = W.map((w, k) => right(k)), full = W.map(w => w.every(i => val[i]));
+      cs.forEach((c, i) => {
+        if (!of[i]) return;
+        const v = val[i] || '';
+        c.textContent = v && fin(i) && SOF[v] ? SOF[v] : v;
+        const good = of[i].some(k => ok[k]);
+        c.classList.toggle('ok', good);
+        c.classList.toggle('bad', !good && of[i].some(k => full[k] && !ok[k]));
+        c.classList.toggle('hl', cur >= 0 && W[cur].includes(i));
+        c.classList.toggle('cur', i === pos);
+      });
+      qs.forEach(q => q.classList.toggle('hl', +q.dataset.w === cur));
+      if (ok.every(Boolean)) solved(ex);
+    };
+    const keep = () => {
+      const o = {}; Object.keys(val).forEach(i => { if (!W[demo].includes(+i)) o[i] = val[i]; });
+      put('x:' + ex.dataset.id, o);
+    };
+    const inView = () => setTimeout(() => {   // keep the cell above the keyboard
+      const r = cs[pos].getBoundingClientRect(), low = innerHeight - kb.offsetHeight - 8;
+      if (r.bottom > low) scrollBy({ top: r.bottom - low, behavior: 'smooth' });
+      else if (r.top < 70) scrollBy({ top: r.top - 70, behavior: 'smooth' });
+    }, 60);
+    const pick = (k, i) => { cur = k; pos = i; show(g); paint(); inView(); };
+    g._off = () => { cur = pos = -1; paint(); };
+    g._key = ch => {
+      if (cur < 0) return;
+      const w = W[cur], p = w.indexOf(pos);
+      // one cell at a time: a letter that is already fixed (the example or a right word) is just passed over,
+      // so a child can type the whole word from its first letter
+      if (ch === 'bs') {
+        if (val[pos] && !locked(pos)) delete val[pos];
+        else if (p > 0) { pos = w[p - 1]; if (!locked(pos)) delete val[pos]; }
+      } else if (ch !== ' ') {
+        if (!locked(pos)) val[pos] = unsof(ch);
+        if (p < w.length - 1) pos = w[p + 1];
+      }
+      keep(); paint();
+    };
+    g.addEventListener('click', e => {
+      const c = e.target.closest('.xl,.xq'); if (!c) return;
+      if (c.classList.contains('xq')) {
+        const k = +c.dataset.w;
+        return pick(k, W[k][0]);
+      }
+      const i = cs.indexOf(c), ks = of[i];
+      let k = ks.includes(cur) ? cur : ks[0];
+      if (i === pos && ks.length > 1) k = ks[(ks.indexOf(cur) + 1) % ks.length];   // tap again: the other direction
+      pick(k, i);
+    });
+    // the solved example, under the grid: its picture = its word
+    const dq = qs.find(q => +q.dataset.w === demo).cloneNode(true);
+    dq.querySelector('.xa').remove(); dq.className = 'xdq';
+    const dm = document.createElement('div'); dm.className = 'xdm';
+    dm.innerHTML = demoTag(); dm.appendChild(dq);
+    dm.insertAdjacentHTML('beforeend', ' = ' + W[demo].map((i, j, w) => j === w.length - 1 && SOF[val[i]] ? SOF[val[i]] : val[i]).join(''));
+    g.after(dm);
+    paint();
   });
 
   // my name: saved for the whole book (heb:name), shown wherever there is a .myname

@@ -515,3 +515,38 @@ table.apx td, table.apx th { font-size: 17px; white-space: nowrap; padding: 3px 
 .mw svg.hic { width: 34px; height: 34px; vertical-align: middle; margin-left: 4px; }
 .fsents.ord { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px 14px; }
 .fsents.ord .fsl .sv { font-size: 13px; }
+
+/* picture crossword (27.12.2026): .xw grid right to left, as the printed picture crosswords */
+.xw { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 1px; background: #2B2B2B; border: 2px solid #2B2B2B;
+  width: min(100%, calc(var(--n) * 50px)); margin: 10px auto 4px; container-type: inline-size; direction: rtl;
+  user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.xw > * { aspect-ratio: 1 / 1; position: relative; display: flex; align-items: center; justify-content: center; min-width: 0;
+  background: #fff; font-style: normal; font-weight: normal; }
+.xw .xb { background: #8DB3E2; }
+.xw .xq { cursor: pointer; }
+.xw .xq svg.hic { width: 90%; height: 90%; }
+.xw .xq .emo, .xdq .emo { font-size: calc(100cqw / var(--n) * .66); line-height: 1; }
+.xw .xa { position: absolute; z-index: 1; color: #E5197E; font-family: Arial, sans-serif; font-weight: bold; line-height: 1;
+  font-size: calc(100cqw / var(--n) * .42); pointer-events: none; }
+.xa.p-l { left: -.3em; top: 50%; transform: translateY(-50%); }
+.xa.p-r { right: -.3em; top: 50%; transform: translateY(-50%); }
+.xa.p-b { bottom: -.45em; left: 50%; transform: translateX(-50%); }
+.xa.p-t { top: -.45em; left: 50%; transform: translateX(-50%); }
+.xa.p-bl { bottom: -.45em; left: -.25em; }
+.xa.p-tl { top: -.45em; left: -.25em; }
+.xa.p-br { bottom: -.45em; right: -.25em; }
+.xa.p-tr { top: -.45em; right: -.25em; }
+.xw .xl { font-family: BkHeb, sans-serif; font-weight: bold; font-size: calc(100cqw / var(--n) * .6); line-height: 1; color: var(--blue); cursor: pointer; }
+.xw .xl.ok { color: var(--green); background: #E3F5EA; }
+.xw .xl.bad { color: var(--red); }
+.xw .xl.demo { color: #7A7A7A; background: #EFEFEF; }
+.xw .xl.hl, .xw .xq.hl { background: #FFF1CF; }
+.xw .xl.cur { background: #FBD38D; box-shadow: inset 0 0 0 2px var(--orange); }
+.xdm { text-align: center; font-size: 20px; margin: 4px 0 8px; }
+.xdq { display: inline-flex; vertical-align: middle; width: 34px; height: 34px; align-items: center; justify-content: center; --n: 1; container-type: inline-size; }
+.xdq svg.hic { width: 34px; height: 34px; }
+.xhint { font-family: BkSwe, sans-serif; direction: ltr; text-align: left; font-size: 15px; color: #444; margin: 6px 0; }
+.xhint summary { cursor: pointer; color: var(--blue); }
+.xhint .heb { font-family: BkHeb; font-size: 1.3em; direction: rtl; unicode-bidi: isolate; }
+.xhint svg.hic { width: 22px; height: 22px; vertical-align: middle; }
+@media (max-width: 480px) { .xw { width: calc(100% + 20px); margin-inline: -10px; } }
