@@ -550,3 +550,6 @@ table.apx td, table.apx th { font-size: 17px; white-space: nowrap; padding: 3px 
 .xhint .heb { font-family: BkHeb; font-size: 1.3em; direction: rtl; unicode-bidi: isolate; }
 .xhint svg.hic { width: 22px; height: 22px; vertical-align: middle; }
 @media (max-width: 480px) { .xw { width: calc(100% + 20px); margin-inline: -10px; } }
+/* hag-15 (27.12.2026): a drawing in a phrase row, an emoji in a match picture */
+.rw .emo svg.hic { width: 1.5em; height: 1.5em; vertical-align: middle; }
+.mp.pic > .emo { display: block; font-size: 40px; line-height: 52px; text-align: center; }
