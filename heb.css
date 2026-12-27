@@ -491,3 +491,27 @@ table.apx td, table.apx th { font-size: 17px; white-space: nowrap; padding: 3px 
 .pick.af .afp { display: block; margin: 0 auto 4px; }
 .yt .yd .sv { white-space: normal; }
 @media (max-width: 560px) { .yt td { padding: 3px 3px; } .yt .rw { padding: 0 6px 0 20px; } }
+/* Part C, chapter 14 – the Hebrew months (hag-14, 27.12.2026) */
+.mcards .card.now, .mo.now { box-shadow: 0 0 0 3px var(--orange); }
+.nowm .heb { font-size: 22px; color: var(--blue); }
+.moon { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px; margin: 6px 0 10px; }
+.mph { display: flex; flex-direction: column; align-items: center; min-width: 34px; }
+.mph .emo { font-size: 28px; }
+.mph .ml { font-family: BkHeb; font-size: 15px; color: var(--blue); min-height: 18px; white-space: nowrap; }
+.mos { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.mo { border: 2px solid var(--line); border-radius: 14px; padding: 8px 10px; background: #fff; display: flex; flex-direction: column; gap: 6px; }
+.mo.all { margin-top: 10px; flex-direction: row; flex-wrap: wrap; align-items: center; }
+.moh { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.moh b { font-family: BkHeb; font-size: 26px; color: var(--blue); }
+.moh .mn, .fsl .mn { display: inline-block; min-width: 26px; height: 26px; line-height: 26px; border-radius: 13px; background: var(--soft); color: var(--blue); text-align: center; font-size: 16px; font-weight: bold; font-family: BkSwe; }
+.mhol { display: flex; flex-wrap: wrap; gap: 6px; }
+.mh { display: inline-flex; align-items: center; gap: 4px; background: var(--soft); border-radius: 10px; padding: 2px 8px; text-decoration: none; color: var(--blue); font-family: BkHeb; font-size: 19px; font-weight: bold; }
+.mh svg.hic { width: 30px; height: 30px; }
+.mh .sv { font-size: 12px; font-weight: normal; }
+.mnote { font-family: BkSwe; font-size: 14px; color: #555; direction: ltr; text-align: left; }
+.mnote .heb, .mo .sv .heb { font-family: BkHeb; font-size: 1.25em; direction: rtl; unicode-bidi: isolate; }
+.mo .rw.mnat { position: relative; text-align: right; font-size: 20px; width: 100%; }
+.mo .rw.mnat .sv { display: block; font-size: 13px; }
+.mw svg.hic { width: 34px; height: 34px; vertical-align: middle; margin-left: 4px; }
+.fsents.ord { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px 14px; }
+.fsents.ord .fsl .sv { font-size: 13px; }
