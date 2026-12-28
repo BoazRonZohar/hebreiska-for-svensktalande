@@ -609,3 +609,9 @@ img.bri { border-radius: 8px; }
 .jcards .card .jf { color: #B4651A; }
 @media (max-width: 560px) { .jcards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .jcards .card .w { font-size: 20px; } }
 .sbk.adj { border-color: #D6457A; background: #FFF0F5; } .sbk.adj .sbl { color: #B02E60; }
+/* chapter 38: kitchen icons and the fridge */
+.card .pic svg.ki { width: 44px; height: 44px; vertical-align: middle; }
+.fridge { position: relative; width: 190px; margin: 10px auto 14px; background: #F4F8FB; border: 3px solid #5B7A99; border-radius: 12px; padding: 6px 10px; }
+.fridge::before { content: ''; position: absolute; left: -11px; top: 38%; width: 5px; height: 34px; background: #5B7A99; border-radius: 3px; }
+.fridge .shelf { border-bottom: 3px solid #B9CBDA; padding: 4px 0; font-size: 34px; line-height: 1.25; text-align: center; letter-spacing: 3px; }
+.fridge .shelf:last-child { border-bottom: 0; }
