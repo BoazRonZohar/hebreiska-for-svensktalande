@@ -8,6 +8,7 @@
 //   .syl   – read syllables, tap to check (.sy data-tr)
 //   .trace – write with the finger on a canvas over a grey letter; "klar" gives the star
 //   .cross – picture crossword (.xw grid, typed with the on-screen keyboard; 27.12.2026)
+//   .order – tap the words in the right order to build a sentence (.oq data-ans, .oc; Part D, 28.12.2026)
 // The first item of every exercise is a solved example (class demo), as in the printed book.
 (function () {
   'use strict';
@@ -157,6 +158,38 @@
         if (!w.dataset.ok) return wrong(w);
         w.classList.add('ok'); st.add(i); put('w:' + ex.dataset.id, [...st]); check();
       });
+    });
+    check();
+  });
+
+  // ---------- order (Part D, 28.12.2026): tap the words in the right order to build the sentence ----------
+  // .oq data-ans = the sentence without its end mark (more than one right order with |), data-p = the end mark;
+  // .oline = the sentence being built, .obank .oc = the shuffled words. A wrong next word shakes; the right one moves up.
+  $$('.ex.order').forEach(ex => {
+    const st = new Set(get('o:' + ex.dataset.id, []));
+    const qs = $$('.oq', ex);
+    const check = () => { if (qs.every((q, i) => i === 0 || st.has(i))) solved(ex); };
+    qs.forEach((q, i) => {
+      const anss = q.dataset.ans.split('|').map(a => a.split(' '));
+      const line = q.querySelector('.oline'), cs = $$('.oc', q), got = [];
+      const place = c => {
+        const s = document.createElement('span'); s.className = 'ow'; s.textContent = c.textContent;
+        line.appendChild(s); c.classList.add('used'); got.push(c.textContent);
+      };
+      const full = () => anss.some(a => a.length === got.length && a.every((w, j) => w === got[j]));
+      const finish = () => { q.classList.add('ok'); line.lastChild.textContent += q.dataset.p || ''; };
+      if (i === 0 || st.has(i)) { anss[0].forEach(w => place(cs.find(c => !c.classList.contains('used') && c.textContent === w))); finish(); }
+      if (i === 0) { q.classList.add('demo'); q.insertAdjacentHTML('afterbegin', demoTag()); }
+      cs.forEach(c => c.addEventListener('click', () => {
+        if (i === 0 || c.classList.contains('used') || q.classList.contains('ok')) return;
+        const nx = [...got, c.textContent];
+        if (!anss.some(a => nx.every((w, j) => a[j] === w))) return wrong(c);
+        place(c);
+        if (full()) {
+          finish(); st.add(i); put('o:' + ex.dataset.id, [...st]); check();
+          const sp = q.querySelector('.spk'); if (sp) sp.click();   // hear the whole sentence
+        }
+      }));
     });
     check();
   });
@@ -370,11 +403,14 @@
     // 16.12.2026: each part has its own page (Del A = index.html, Del B = del-b.html); after chapter 12 comes the title page of Part B
     // 16.12.2026: Part C (holidays) has its own numbering 1–13 in hag-NN.html, home del-c.html
     const hag = cm[1] === 'hag', n = +cm[2] + 1, nf = `${cm[1]}-${String(n).padStart(2, '0')}.html`;
-    const home = hag ? 'del-c.html' : n > 13 ? 'del-b.html' : 'index.html';
+    // 28.12.2026: the sentences part (”חלק ג׳” on the site; the holidays are ”חגים”) goes on from chapter 31, home del-d.html;
+    // after the appendix (30) comes its title page
+    const home = hag ? 'del-c.html' : n > 31 ? 'del-d.html' : n > 13 ? 'del-b.html' : 'index.html';
     const nav = document.createElement('nav');
     nav.className = 'chnav';
     nav.innerHTML = `<a href="${home}"><span>⌂ בַּיִת</span><span class="sv">Hem – alla kapitel</span></a>` +
       (n === 13 && !hag ? `<a class="next" href="del-b.html"><span>לְחֵלֶק ב׳ ←</span><span class="sv">Till del B</span></a>`
+        : n === 31 && !hag ? `<a class="next" href="del-d.html"><span>לְחֵלֶק ג׳ ←</span><span class="sv">Till del C</span></a>`
         : `<a class="next" href="${nf}" hidden><span>לַפֶּרֶק הַבָּא ←</span><span class="sv">Nästa kapitel (${n})</span></a>`);
     foot.before(nav);
     const next = nav.querySelector('.next[hidden]');

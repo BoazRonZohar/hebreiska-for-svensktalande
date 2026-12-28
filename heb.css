@@ -567,3 +567,36 @@ img.bri { border-radius: 8px; }
 .xdq img.bri { width: 34px; height: 34px; }
 .xhint img.bri { width: 24px; height: 24px; vertical-align: middle; border-radius: 4px; }
 .vrs .kt { color: var(--green); font-weight: bold; }
+
+/* Part D (28.12.2026): order the words (.ex.order), sentence blocks (.sb), find the wrong word (.ex.sel.fix) */
+.oq { margin: 10px 0; padding: 8px 10px; border: 2px solid var(--line); border-radius: 14px; background: #fff; }
+.oq.demo { border-style: dashed; background: #FFFBF3; }
+.oq.ok { border-color: var(--green); }
+.ohd { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ohd .pic { font-size: 30px; line-height: 1; }
+.ohd .sv { font-size: 16px; }
+.ohd .spk { margin-right: auto; }
+.oline { min-height: 50px; margin: 6px 0; padding: 4px 8px; border-bottom: 3px dotted #B9C7D8; font-size: 28px; display: flex; flex-wrap: wrap; gap: 0 10px; align-items: center; }
+.oq.ok .oline { border-bottom: 3px solid var(--green); background: #E3F5EA; border-radius: 8px; }
+.obank { display: flex; flex-wrap: wrap; gap: 8px; }
+.oc { font-size: 24px; padding: 2px 14px; border: 2px solid var(--line); border-radius: 12px; background: #fff; min-height: 48px; }
+.oc.used { display: none; }
+.oq.ok .obank { display: none; }
+.sb { margin: 6px 0; }
+.sbr { padding: 8px 0; border-bottom: 1px dashed var(--line); }
+.sbrow { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-end; }
+.sbrow .pic { font-size: 30px; line-height: 1; align-self: center; }
+.sbrow .spk { align-self: center; }
+.sbk { display: inline-flex; flex-direction: column; align-items: center; border: 2px solid; border-radius: 10px; padding: 0 8px 2px; background: #fff; }
+.sbk .sbl { font-size: 13px; line-height: 1.5; }
+.sbk .sbw { font-size: 26px; line-height: 1.25; }
+.sbk.who { border-color: var(--blue); } .sbk.who .sbl { color: var(--blue); }
+.sbk.verb { border-color: var(--orange); background: #FFF4E5; } .sbk.verb .sbl { color: #B4651A; }
+.sbk.what { border-color: var(--green); } .sbk.what .sbl { color: #237A46; }
+.sbk.where { border-color: #8A5CC2; } .sbk.where .sbl { color: #6C42A3; }
+.sbr .sv, .sbr .psay { display: block; font-size: 15px; margin-top: 2px; text-align: right; }
+.sbr .psay { font-family: BkSwe, sans-serif; color: #666; direction: ltr; text-align: right; }
+.ex.sel.fix .sw { direction: rtl; unicode-bidi: isolate; }
+.ex.sel.fix .sw.ok { color: var(--red); text-decoration: line-through; border-color: var(--red); background: #FDECEA; box-shadow: none; }
+.ex.sel.fix .sw.ok::after { content: " ← " attr(data-fix); color: var(--green); display: inline-block; text-decoration: none; margin-right: 4px; }
+@media (max-width: 560px) { .oline { font-size: 24px; } .oc { font-size: 21px; padding: 2px 10px; } .sbk .sbw { font-size: 22px; } }
