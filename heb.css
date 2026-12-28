@@ -553,3 +553,17 @@ table.apx td, table.apx th { font-size: 17px; white-space: nowrap; padding: 3px 
 /* hag-15 (27.12.2026): a drawing in a phrase row, an emoji in a match picture */
 .rw .emo svg.hic { width: 1.5em; height: 1.5em; vertical-align: middle; }
 .mp.pic > .emo { display: block; font-size: 40px; line-height: 52px; text-align: center; }
+/* hag-16 (27.12.2026): Bereshit – the pages' pictures (img/br) and the verses */
+.brbig { display: block; width: 100%; max-width: 600px; margin: 6px auto 12px; border-radius: 12px; }
+.vrs { font-size: 22px; line-height: 1.7; margin: 8px 0; }
+.vrs .v { margin: 2px 0; }
+.vrs .vn { color: var(--orange); font-weight: bold; margin-inline-end: 4px; }
+.vrs .v.key { background: #FFF1CF; border-radius: 8px; padding: 2px 6px; }
+.vrs b { color: var(--blue); }
+img.bri { border-radius: 8px; }
+.mp.pic img.bri { display: block; width: 64px; height: 64px; margin: 0 auto; }
+.ti .q img.bri { width: 56px; height: 56px; vertical-align: middle; }
+.xw .xq img.bri { width: 94%; height: 94%; object-fit: cover; border-radius: 2px; }
+.xdq img.bri { width: 34px; height: 34px; }
+.xhint img.bri { width: 24px; height: 24px; vertical-align: middle; border-radius: 4px; }
+.vrs .kt { color: var(--green); font-weight: bold; }
