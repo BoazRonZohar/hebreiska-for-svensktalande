@@ -600,3 +600,4 @@ img.bri { border-radius: 8px; }
 .ex.sel.fix .sw.ok { color: var(--red); text-decoration: line-through; border-color: var(--red); background: #FDECEA; box-shadow: none; }
 .ex.sel.fix .sw.ok::after { content: " ← " attr(data-fix); color: var(--green); display: inline-block; text-decoration: none; margin-right: 4px; }
 @media (max-width: 560px) { .oline { font-size: 24px; } .oc { font-size: 21px; padding: 2px 10px; } .sbk .sbw { font-size: 22px; } }
+.sbk.nil { border: 2px dashed #AEB8C6; background: #F4F6F9; } .sbk.nil .sbl { color: #7A8596; font-family: BkSwe, sans-serif; } .sbk.nil .sbw { color: #AEB8C6; }
