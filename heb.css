@@ -608,3 +608,4 @@ img.bri { border-radius: 8px; }
 .jcards .card .w { font-size: 23px; color: var(--blue); }
 .jcards .card .jf { color: #B4651A; }
 @media (max-width: 560px) { .jcards { grid-template-columns: repeat(2, minmax(0, 1fr)); } .jcards .card .w { font-size: 20px; } }
+.sbk.adj { border-color: #D6457A; background: #FFF0F5; } .sbk.adj .sbl { color: #B02E60; }
