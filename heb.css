@@ -615,3 +615,16 @@ img.bri { border-radius: 8px; }
 .fridge::before { content: ''; position: absolute; left: -11px; top: 38%; width: 5px; height: 34px; background: #5B7A99; border-radius: 3px; }
 .fridge .shelf { border-bottom: 3px solid #B9CBDA; padding: 4px 0; font-size: 34px; line-height: 1.25; text-align: center; letter-spacing: 3px; }
 .fridge .shelf:last-child { border-bottom: 0; }
+/* chapters 39, 41: לֹא and אֶת in sentence blocks */
+.sbk.neg { border-color: #C0392B; background: #FDEDEC; } .sbk.neg .sbl { color: #A93226; }
+.sbk.et { border-color: #7D3C98; background: #F5EEF8; border-style: dashed; } .sbk.et .sbl { color: #6C3483; }
+.fridge.bag { background: #EAF4FB; border-color: #21618C; border-radius: 22px; } .fridge.bag::before { display: none; }
+.fridge.bag .shelf { border-bottom-style: dashed; }
+/* chapter 44: tongue twisters and proverbs – big picture cards */
+.readw.tw { flex-direction: column; align-items: stretch; }
+.readw.tw .rw { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 8px 12px 10px 26px; line-height: 1.35; }
+.readw.tw .rw .emo { font-size: 46px; line-height: 1.2; }
+.readw.tw .rw .twh { font-size: 28px; }
+.readw.tw .rw .sv { font-size: 15px; margin-top: 2px; }
+.readw.tw .rw .tr { display: block; font-family: Andika, sans-serif; font-size: 14px; color: #9C640C; direction: ltr; }
+@media (max-width: 480px) { .readw.tw .rw .twh { font-size: 24px; } }
