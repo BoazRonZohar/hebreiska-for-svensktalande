@@ -650,8 +650,8 @@ table.imp th { font-size: 20px; padding: 4px 2px; } table.imp th .sv { font-size
 table.imp td.pv { font-size: 25px; } table.imp td.ps .emo { font-size: 22px; }
 @media (max-width: 560px) { table.imp td { padding: 5px 2px; } table.imp td.pv { font-size: 19px; white-space: normal; } table.imp td.ps .sv { font-size: 12px; } table.imp th { font-size: 17px; } }
 /* 29.12.2026: the name of the part as a subtitle under ”חלק א׳” … (switcher and contents heading) */
-.parts a { justify-content: center; padding: 6px 11px; } .parts { gap: 8px; }
-.parts .pn { font-size: 15px; font-weight: normal; margin: 3px 0 2px; }
+.parts a { justify-content: center; padding: 6px 6px; } .parts { gap: 5px; }
+.parts .pn { font-size: 14px; font-weight: normal; margin: 3px 0 2px; }
 .pn.toc { display: block; font-size: 21px; font-weight: normal; color: var(--orange); margin-top: 2px; }
 /* the opening pages: Hebrew and Swedish on separate lines (29.12.2026, the user) */
 h2.tocs .sv { display: block; margin-top: 2px; direction: ltr; text-align: right; }
@@ -659,3 +659,20 @@ h2.tocs .sv { display: block; margin-top: 2px; direction: ltr; text-align: right
 .list .chip { grid-row: 1 / 3; }
 .list .t, .list .sv { grid-column: 2; text-align: right; }
 @media (max-width: 560px) { .parts { gap: 8px; } .parts a { width: calc(50% - 4px); box-sizing: border-box; padding: 6px 4px; font-size: 20px; } }
+/* family tree, chapter 74 */
+.ftree { margin: 12px 0; } .ftr { display: flex; justify-content: center; gap: 8px; } .ftr.two { gap: 14px; align-items: flex-start; }
+.ftb { flex: 0 1 260px; border: 2px dashed var(--line); border-radius: 14px; padding: 8px 4px; }
+.ftp { flex: 0 1 100px; display: flex; flex-direction: column; align-items: center; line-height: 1.25; font-size: 19px; } .ftp .emo { font-size: 34px; } .ftp b { color: var(--blue); }
+.ftl { width: 2px; height: 18px; background: var(--blue); margin: 4px auto; }
+/* the pair table of the construct state: transliteration on its own line */ .imp .psay { display: block; }
+/* role play in a dialogue (.ex.role, samtal-NN, 29.12.2026) */
+.rbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 10px; }
+.rbar button { display: flex; flex-direction: column; align-items: center; line-height: 1.2; font: inherit; font-size: 19px; font-weight: bold; color: var(--blue); background: #fff; border: 2px solid var(--blue); border-radius: 12px; padding: 5px 12px; cursor: pointer; }
+.rbar button .sv { font-size: 13px; font-weight: normal; }
+.rbar .rt { border-style: dashed; border-color: #999; color: #555; }
+.rbar button.on { background: var(--blue); color: #fff; } .rbar button.on .sv { color: #fff; }
+.role .dl { border-radius: 10px; padding: 6px 8px; } .role .dl.now { background: #FFF3C4; outline: 2px solid var(--orange); }
+.role.nosv .dl > .sv { display: none; }
+.role.blind .dl.mine .said { filter: blur(7px); }
+.rnext { flex-basis: 100%; font: inherit; font-size: 20px; font-weight: bold; color: #fff; background: var(--orange); border: 0; border-radius: 12px; padding: 7px 12px; margin-top: 6px; cursor: pointer; }
+.rnext .sv { color: #fff; font-weight: normal; font-size: 14px; }

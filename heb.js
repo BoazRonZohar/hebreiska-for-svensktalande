@@ -9,6 +9,7 @@
 //   .trace – write with the finger on a canvas over a grey letter; "klar" gives the star
 //   .cross – picture crossword (.xw grid, typed with the on-screen keyboard; 27.12.2026)
 //   .order – tap the words in the right order to build a sentence (.oq data-ans, .oc; Part D, 28.12.2026)
+//   .role  – a dialogue to listen to, or to act: choose a role, the recording plays the other one (.dl data-who; samtal-NN, 29.12.2026)
 // The first item of every exercise is a solved example (class demo), as in the printed book.
 (function () {
   'use strict';
@@ -397,21 +398,22 @@
   });
 
   // ---------- end of the chapter: "home" and "next chapter" (the next one only if it exists yet) ----------
-  const cm = location.pathname.match(/(kapitel|hag)-(\d+)\.html$/);
+  const cm = location.pathname.match(/(kapitel|hag|samtal)-(\d+)\.html$/);
   const foot = document.querySelector('.foot');
   if (cm && foot) {
     // 16.12.2026: each part has its own page (Del A = index.html, Del B = del-b.html); after chapter 12 comes the title page of Part B
     // 16.12.2026: Part C (holidays) has its own numbering 1–13 in hag-NN.html, home del-c.html
-    const hag = cm[1] === 'hag', n = +cm[2] + 1, nf = `${cm[1]}-${String(n).padStart(2, '0')}.html`;
+    const hag = cm[1] !== 'kapitel', n = +cm[2] + 1, nf = `${cm[1]}-${String(n).padStart(2, '0')}.html`;
     // 28.12.2026: the sentences part (”חלק ג׳” on the site; the holidays are ”חגים”) goes on from chapter 31, home del-d.html;
     // after the appendix (30) comes its title page
-    const home = hag ? 'del-c.html' : n > 46 ? 'del-e.html' : n > 31 ? 'del-d.html' : n > 13 ? 'del-b.html' : 'index.html';
+    const home = cm[1] === 'samtal' ? 'del-f.html' : hag ? 'del-c.html' : n > 46 ? 'del-e.html' : n > 31 ? 'del-d.html' : n > 13 ? 'del-b.html' : 'index.html';
     const nav = document.createElement('nav');
     nav.className = 'chnav';
     nav.innerHTML = `<a href="${home}"><span>⌂ בַּיִת</span><span class="sv">Hem – alla kapitel</span></a>` +
       (n === 13 && !hag ? `<a class="next" href="del-b.html"><span>לְחֵלֶק ב׳ ←</span><span class="sv">Till del B</span></a>`
         : n === 31 && !hag ? `<a class="next" href="del-d.html"><span>לְחֵלֶק ג׳ ←</span><span class="sv">Till del C</span></a>`
         : n === 46 && !hag ? `<a class="next" href="del-e.html"><span>לְחֵלֶק ד׳ ←</span><span class="sv">Till del D</span></a>`   // 29.12.2026
+        : n === 76 && !hag ? `<a class="next" href="del-f.html"><span>לַשִּׂיחוֹנִים ←</span><span class="sv">Till samtalen</span></a>`
         : `<a class="next" href="${nf}" hidden><span>לַפֶּרֶק הַבָּא ←</span><span class="sv">Nästa kapitel (${n})</span></a>`);
     foot.before(nav);
     const next = nav.querySelector('.next[hidden]');
@@ -423,6 +425,50 @@
   $$('.jk input').forEach((c, i) => {
     c.checked = !!jk[i];
     c.addEventListener('change', () => { jk[i] = c.checked; put('jk', jk); });
+  });
+
+  // ---------- a dialogue: listen to all of it, or play one of the roles against the recording ----------
+  $$('.ex.role').forEach(ex => {
+    const ls = $$('.dl', ex), roles = [...new Set(ls.map(l => l.dataset.who))];
+    let run = 0, audio = null;
+    const bar = document.createElement('div'); bar.className = 'rbar';
+    const btn = (he, sv, cls, fn) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = cls;
+      b.innerHTML = `<span>${he}</span><span class="sv">${sv}</span>`; b.addEventListener('click', () => fn(b)); bar.appendChild(b); return b;
+    };
+    const stop = () => {
+      run++; if (audio) audio.pause();
+      ls.forEach(l => l.classList.remove('now', 'mine')); $$('.rnext', ex).forEach(b => b.remove()); $$('.rb', bar).forEach(b => b.classList.remove('on'));
+    };
+    const speak = l => new Promise(res => {
+      const src = l.querySelector('[data-audio]'); if (!src) return setTimeout(res, 1500);
+      audio = new Audio('audio/' + src.dataset.audio);
+      audio.onended = audio.onerror = res; audio.play().catch(res);
+    });
+    const start = async (me, b) => {
+      const was = b.classList.contains('on'); stop(); if (was) return;      // a second tap stops
+      const id = run; b.classList.add('on');
+      ls.forEach(l => l.classList.toggle('mine', l.dataset.who === me));
+      for (const l of ls) {
+        ls.forEach(x => x.classList.toggle('now', x === l));
+        const r = l.getBoundingClientRect();
+        if (r.top < 90 || r.bottom > innerHeight - 90) l.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        if (l.dataset.who === me) await new Promise(res => {
+          const n = document.createElement('button'); n.type = 'button'; n.className = 'rnext';
+          n.innerHTML = '🗣️ <span>אָמַרְתִּי!</span> <span class="sv">Jag har sagt det – vidare</span>';
+          n.addEventListener('click', () => { n.remove(); res(); }); l.appendChild(n);
+        });
+        else await speak(l);
+        if (id !== run) return;
+      }
+      stop(); if (me) solved(ex);
+    };
+    btn('🔊 הַקְשִׁיבוּ לַכֹּל', 'Lyssna på allt', 'rb', b => start(null, b));
+    roles.forEach(w => btn(`🎭 אֲנִי ${w}`, 'Jag spelar den här rollen', 'rb', b => start(w, b)));
+    btn('🙈 בְּלִי שְׁוֵדִית', 'Dölj svenskan', 'rt', b => b.classList.toggle('on', ex.classList.toggle('nosv')));
+    btn('🧠 בְּלִי לְהִסְתַּכֵּל', 'Dölj min text', 'rt', b => b.classList.toggle('on', ex.classList.toggle('blind')));
+    ex.querySelector('.dlg').before(bar);
+    if (done.has(ex.dataset.id)) ex.classList.add('done');
   });
 
   // ---------- start again ----------
