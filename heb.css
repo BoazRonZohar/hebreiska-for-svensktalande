@@ -649,3 +649,13 @@ table.pst td.ps .sv, table.pst td.ps .psay { display: block; font-size: 14px; }
 table.imp th { font-size: 20px; padding: 4px 2px; } table.imp th .sv { font-size: 13px; }
 table.imp td.pv { font-size: 25px; } table.imp td.ps .emo { font-size: 22px; }
 @media (max-width: 560px) { table.imp td { padding: 5px 2px; } table.imp td.pv { font-size: 19px; white-space: normal; } table.imp td.ps .sv { font-size: 12px; } table.imp th { font-size: 17px; } }
+/* 29.12.2026: the name of the part as a subtitle under ”חלק א׳” … (switcher and contents heading) */
+.parts a { justify-content: center; padding: 6px 11px; } .parts { gap: 8px; }
+.parts .pn { font-size: 15px; font-weight: normal; margin: 3px 0 2px; }
+.pn.toc { display: block; font-size: 21px; font-weight: normal; color: var(--orange); margin-top: 2px; }
+/* the opening pages: Hebrew and Swedish on separate lines (29.12.2026, the user) */
+h2.tocs .sv { display: block; margin-top: 2px; direction: ltr; text-align: right; }
+.list a, .list .off { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; justify-items: start; }
+.list .chip { grid-row: 1 / 3; }
+.list .t, .list .sv { grid-column: 2; text-align: right; }
+@media (max-width: 560px) { .parts { gap: 8px; } .parts a { width: calc(50% - 4px); box-sizing: border-box; padding: 6px 4px; font-size: 20px; } }
