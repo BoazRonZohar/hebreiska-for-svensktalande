@@ -405,12 +405,13 @@
     const hag = cm[1] === 'hag', n = +cm[2] + 1, nf = `${cm[1]}-${String(n).padStart(2, '0')}.html`;
     // 28.12.2026: the sentences part (”חלק ג׳” on the site; the holidays are ”חגים”) goes on from chapter 31, home del-d.html;
     // after the appendix (30) comes its title page
-    const home = hag ? 'del-c.html' : n > 31 ? 'del-d.html' : n > 13 ? 'del-b.html' : 'index.html';
+    const home = hag ? 'del-c.html' : n > 46 ? 'del-e.html' : n > 31 ? 'del-d.html' : n > 13 ? 'del-b.html' : 'index.html';
     const nav = document.createElement('nav');
     nav.className = 'chnav';
     nav.innerHTML = `<a href="${home}"><span>⌂ בַּיִת</span><span class="sv">Hem – alla kapitel</span></a>` +
       (n === 13 && !hag ? `<a class="next" href="del-b.html"><span>לְחֵלֶק ב׳ ←</span><span class="sv">Till del B</span></a>`
         : n === 31 && !hag ? `<a class="next" href="del-d.html"><span>לְחֵלֶק ג׳ ←</span><span class="sv">Till del C</span></a>`
+        : n === 46 && !hag ? `<a class="next" href="del-e.html"><span>לְחֵלֶק ד׳ ←</span><span class="sv">Till del D</span></a>`   // 29.12.2026
         : `<a class="next" href="${nf}" hidden><span>לַפֶּרֶק הַבָּא ←</span><span class="sv">Nästa kapitel (${n})</span></a>`);
     foot.before(nav);
     const next = nav.querySelector('.next[hidden]');

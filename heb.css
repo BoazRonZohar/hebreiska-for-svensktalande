@@ -628,3 +628,24 @@ img.bri { border-radius: 8px; }
 .readw.tw .rw .sv { font-size: 15px; margin-top: 2px; }
 .readw.tw .rw .tr { display: block; font-family: Andika, sans-serif; font-size: 14px; color: #9C640C; direction: ltr; }
 @media (max-width: 480px) { .readw.tw .rw .twh { font-size: 24px; } }
+
+/* ---- Part D (29.12.2026): the past-tense table – person, verb with a coloured ending, Swedish + sound ---- */
+table.pst td.pv { font-size: 28px; font-weight: bold; color: var(--blue); white-space: nowrap; }
+table.pst td.ps { direction: ltr; }
+table.pst td.ps .sv, table.pst td.ps .psay { display: block; font-size: 14px; }
+@media (max-width: 560px) { table.pst td.pv { font-size: 23px; } }
+/* 29.12.2026: long chapter names in the contents list made the page scroll sideways on a phone */
+@media (max-width: 560px) { .list a, .list .off { flex-wrap: wrap; gap: 0 12px; } .list .t { flex: 0 1 auto; font-size: 24px; } }
+/* 29.12.2026: the name of the part and its topics on the title page */
+.tname { display: flex; flex-direction: column; align-items: center; text-align: center; line-height: 1.35; margin: 8px 0; }
+.tname b { font-size: 34px; color: var(--blue); }
+.tname i { font-family: BkSwe, sans-serif; font-style: normal; font-size: 19px; color: #444; }
+.tname span { font-size: 21px; margin-top: 4px; }
+.tname small { font-family: BkSwe, sans-serif; font-size: 14px; color: #666; direction: ltr; }
+@media (max-width: 560px) { .tname b { font-size: 29px; } .tname span { font-size: 19px; } }
+.mp.txt { font-size: 24px; padding: 4px 8px; }
+@media (max-width: 480px) { .mp.txt { font-size: 21px; } }
+/* 29.12.2026: the imperative table (chapters 66–69): three forms in a row */
+table.imp th { font-size: 20px; padding: 4px 2px; } table.imp th .sv { font-size: 13px; }
+table.imp td.pv { font-size: 25px; } table.imp td.ps .emo { font-size: 22px; }
+@media (max-width: 560px) { table.imp td { padding: 5px 2px; } table.imp td.pv { font-size: 19px; white-space: normal; } table.imp td.ps .sv { font-size: 12px; } table.imp th { font-size: 17px; } }
